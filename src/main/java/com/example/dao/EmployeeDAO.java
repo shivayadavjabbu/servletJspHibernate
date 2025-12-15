@@ -50,6 +50,21 @@ public class EmployeeDAO {
 		}
 	}
 	
+	 // Update employee
+    public void updateEmployee(Employee employee) {
+        Transaction transaction = null;
+        try (Session session = HibernateUtil.getSessionFactory().openSession()) {
+            transaction = session.beginTransaction();
+            session.update(employee);
+            transaction.commit();
+        } catch (Exception e) {
+            if (transaction != null) {
+                transaction.rollback();
+            }
+            e.printStackTrace();
+        }
+    }
+	
 	public void deleteEmployee(int id) {
 		
 		Transaction transaction = null; 

@@ -12,7 +12,7 @@ public class Hiberanteutil {
 	
 	private static SessionFactory sessionFactory; 
 	
-	private static SessionFactory getSessionFactory() {
+	public static SessionFactory getSessionFactory() {
 		
 		if(sessionFactory == null) {
 			
